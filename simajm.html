@@ -32,22 +32,62 @@ button{cursor:pointer}
 
 /* ---------- LOGIN (gaya Manifest: dua sisi) ---------- */
 .login{min-height:100dvh;display:grid;grid-template-columns:1.15fr .85fr;background:var(--surface)}
-.login-left{background:linear-gradient(160deg,#e8f1fd 0%,#f7faff 72%);
+.login{--sky1:#e8f1fd;--sky2:#f7faff;--sky-ink:var(--muted)}
+.login[data-sky="sunny"]{--sky1:#dff0ff;--sky2:#fff6dd}
+.login[data-sky="cloudy"]{--sky1:#e2eaf3;--sky2:#f4f8fc}
+.login[data-sky="rain"]{--sky1:#cfdff0;--sky2:#e9f1f9}
+.login[data-sky="night"]{--sky1:#0a2242;--sky2:#16365f;--sky-ink:#c3d5ea}
+.login-left{background:linear-gradient(160deg,var(--sky1) 0%,var(--sky2) 72%);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:16px;padding:48px 40px;text-align:center}
+  gap:16px;padding:48px 40px;text-align:center;position:relative;overflow:hidden;
+  transition:background .8s ease}
+.login-left>*{position:relative;z-index:1}
+.login[data-sky="night"] .login-left::before{content:"";position:absolute;inset:0;z-index:0;opacity:.85;
+  background-image:
+    radial-gradient(2px 2px at 10% 16%,#ffffff 50%,transparent 51%),
+    radial-gradient(1.6px 1.6px at 24% 9%,#dbeafe 50%,transparent 51%),
+    radial-gradient(2px 2px at 38% 20%,#ffffff 50%,transparent 51%),
+    radial-gradient(1.6px 1.6px at 55% 8%,#ffffff 50%,transparent 51%),
+    radial-gradient(2px 2px at 70% 15%,#dbeafe 50%,transparent 51%),
+    radial-gradient(1.6px 1.6px at 84% 10%,#ffffff 50%,transparent 51%),
+    radial-gradient(2px 2px at 92% 24%,#ffffff 50%,transparent 51%),
+    radial-gradient(1.6px 1.6px at 16% 34%,#dbeafe 50%,transparent 51%),
+    radial-gradient(1.6px 1.6px at 88% 40%,#ffffff 50%,transparent 51%)}
 @media (prefers-color-scheme:dark){
-  .login-left{background:linear-gradient(160deg,#122a47 0%,#0c1a2e 72%)}
+  .login{--sky1:#122a47;--sky2:#0c1a2e}
+  .login[data-sky="sunny"]{--sky1:#16324f;--sky2:#2e2c1a}
+  .login[data-sky="cloudy"]{--sky1:#16283d;--sky2:#0e1a2a}
+  .login[data-sky="rain"]{--sky1:#132539;--sky2:#0b1828}
+  .login[data-sky="night"]{--sky1:#061831;--sky2:#0d2748}
 }
 .logo-plate{background:#ffffff;border:1px solid var(--line);border-radius:14px;
   padding:12px 22px;text-align:center}
 .logo-plate img{width:min(320px,76vw);height:auto;display:block;margin:0 auto}
-.login-left .tagline{margin:0;color:var(--muted);font-size:14.5px;font-weight:600}
+.login-left .tagline{margin:0;color:var(--sky-ink);font-size:14.5px;font-weight:600}
 .welcome-art{width:min(540px,92%);height:auto;display:block}
 .login-right{display:flex;align-items:center;justify-content:center;
   padding:48px 40px;background:var(--surface)}
 .login-form-wrap{width:100%;max-width:400px}
 .login-form-wrap h2{margin:0;font-size:30px;line-height:1.2;letter-spacing:.2px}
-.login-form-wrap .subtitle{margin:8px 0 28px;color:var(--muted);font-size:15px}
+.login-form-wrap .subtitle{margin:8px 0 28px;color:var(--muted);font-size:15px;line-height:1.55}
+.weather-card{display:flex;align-items:center;gap:14px;background:var(--surface2);
+  border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:22px}
+.weather-card .wx-icon{flex:none;width:56px;height:56px;display:grid;place-items:center}
+.weather-card .wx-svg{width:56px;height:56px;display:block}
+.weather-card .wx-main{flex:1;min-width:0}
+.weather-card .wx-temp{font-size:28px;font-weight:800;line-height:1.05}
+.weather-card .wx-cond{font-weight:700;font-size:14.5px;margin-top:2px}
+.weather-card .wx-loc{color:var(--muted);font-size:13px;margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.weather-card .wx-meta{flex:none;text-align:right;color:var(--muted);
+  font-size:12.5px;line-height:1.65}
+@keyframes wxSpin{to{transform:rotate(360deg)}}
+@keyframes wxDrift{0%,100%{transform:translateX(0)}50%{transform:translateX(2.5px)}}
+@keyframes wxFall{0%{transform:translateY(0);opacity:0}35%{opacity:1}100%{transform:translateY(5px);opacity:0}}
+.wx-rays{transform-box:view-box;transform-origin:center;animation:wxSpin 26s linear infinite}
+.wx-cloud{animation:wxDrift 4.5s ease-in-out infinite}
+.wx-drop{animation:wxFall 1.15s ease-in infinite}
+.wx-drop.d2{animation-delay:.38s}.wx-drop.d3{animation-delay:.76s}
 .field{margin-bottom:16px}
 .field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:7px}
 .label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
@@ -228,7 +268,7 @@ form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
         <g class="speech">
           <rect x="118" y="6" width="118" height="34" rx="17" fill="#ffffff" stroke="#d8e1ec"/>
           <path d="M168 38 L160 52 L182 40 Z" fill="#ffffff" stroke="#d8e1ec"/>
-          <text x="177" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Siap kerja!</text>
+          <text id="speechText" x="177" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#0b2a4a">Siap kerja!</text>
         </g>
         <!-- karyawan kiri: staf kantor -->
         <g class="emp d1">
@@ -287,8 +327,25 @@ form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   </div>
   <div class="login-right">
     <div class="login-form-wrap">
-      <h2>Selamat datang di SIMAJM 👋</h2>
-      <p class="subtitle">Silakan masuk ke akun Anda</p>
+      <div class="weather-card" id="weatherCard" aria-live="polite">
+        <div class="wx-icon" id="wxIcon">
+          <svg class="wx-svg" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="23" cy="21" r="9" fill="#fbbf24" stroke="#f59e0b" stroke-width="2.5"/>
+            <g class="wx-cloud">
+              <path d="M24 52 h26 a9 9 0 0 0 1-17.9 A13 13 0 0 0 26 30 a10 10 0 0 0 -2 22 Z"
+                    fill="#dbe7f3" stroke="#94a3b8" stroke-width="2.5" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="wx-main">
+          <div class="wx-temp num" id="wxTemp">--°C</div>
+          <div class="wx-cond" id="wxCond">Memuat cuaca…</div>
+          <div class="wx-loc" id="wxLoc"></div>
+        </div>
+        <div class="wx-meta num" id="wxMeta"></div>
+      </div>
+      <h2 id="greetingTitle">Selamat datang di SIMAJM 👋</h2>
+      <p class="subtitle" id="greetingSub">Silakan masuk ke akun Anda</p>
       <div class="err" id="loginErr">Username atau password salah. Coba lagi.</div>
       <div class="info" id="forgotInfo">Hubungi Admin untuk mengatur ulang password akun Anda.</div>
       <form id="loginForm">
@@ -432,6 +489,191 @@ function menuItems(){
 }
 function menuLabel(p){return p==="Owner"?"Balance Owner":p;}
 
+/* ================= CUACA & UCAPAN LOGIN ================= */
+var wxPhrase=null;   // frasa cuaca untuk ucapan, mis. "cuaca cerah hari ini"
+var wxLast=null;     // koordinat terakhir untuk penyegaran berkala
+
+function timeGreeting(d){
+  var h=d.getHours();
+  if(h>=4&&h<11)return "Selamat pagi";
+  if(h>=11&&h<15)return "Selamat siang";
+  if(h>=15&&h<19)return "Selamat sore";
+  return "Selamat malam";
+}
+function setSpeech(txt){
+  var el=$("speechText");if(!el)return;
+  el.textContent=txt;
+  el.setAttribute("font-size",txt.length>12?"12.5":"14");
+}
+function applyGreeting(){
+  var g=timeGreeting(new Date());
+  $("greetingTitle").textContent=g+" 👋";
+  $("greetingSub").textContent=wxPhrase
+    ? wxPhrase.charAt(0).toUpperCase()+wxPhrase.slice(1)
+      +". Selamat datang di SIMAJM, silakan masuk ke akun Anda."
+    : "Selamat datang di SIMAJM, silakan masuk ke akun Anda.";
+}
+function wxIconSvg(kind){
+  var cloud='<g class="wx-cloud"><path d="M18 48 h28 a9 9 0 0 0 1-17.9 A13 13 0 0 0 22 26 '
+    +'a10 10 0 0 0 -4 22 Z" fill="#dbe7f3" stroke="#94a3b8" stroke-width="2.5" stroke-linejoin="round"/></g>';
+  var cloudUp='<g transform="translate(0,-8)">'+cloud+"</g>";
+  var cloudLow='<g class="wx-cloud"><path d="M24 54 h26 a9 9 0 0 0 1-17.9 A13 13 0 0 0 26 32 '
+    +'a10 10 0 0 0 -2 22 Z" fill="#dbe7f3" stroke="#94a3b8" stroke-width="2.5" stroke-linejoin="round"/></g>';
+  var rays="",i;
+  for(i=0;i<8;i++)rays+='<line x1="32" y1="5" x2="32" y2="13" transform="rotate('+(i*45)+' 32 32)"/>';
+  var sun='<g class="wx-rays" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round">'+rays+"</g>"
+    +'<circle cx="32" cy="32" r="11" fill="#fbbf24" stroke="#f59e0b" stroke-width="2.5"/>';
+  var sunSmall='<g stroke="#f59e0b" stroke-width="3" stroke-linecap="round">'
+    +'<line x1="23" y1="4" x2="23" y2="8"/><line x1="8" y1="9" x2="11" y2="12"/>'
+    +'<line x1="38" y1="9" x2="35" y2="12"/><line x1="5" y1="21" x2="9" y2="21"/>'
+    +'<line x1="41" y1="21" x2="37" y2="21"/></g>'
+    +'<circle cx="23" cy="21" r="8.5" fill="#fbbf24" stroke="#f59e0b" stroke-width="2.5"/>';
+  var moon='<path d="M43 7 a25 25 0 1 0 14 36 A20 20 0 0 1 43 7 Z" fill="#fcd34d" '
+    +'stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>'
+    +'<path d="M50 12 l1.8 4.2 L56 18 l-4.2 1.8 L50 24 l-1.8-4.2 L44 18 l4.2-1.8 Z" fill="#fbbf24"/>';
+  var moonSmall='<path d="M31 5 a15 15 0 1 0 8 21 A12 12 0 0 1 31 5 Z" fill="#fcd34d" '
+    +'stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>';
+  var drops='<g stroke="#0f62c4" stroke-width="3.5" stroke-linecap="round">'
+    +'<line class="wx-drop" x1="24" y1="47" x2="22" y2="55"/>'
+    +'<line class="wx-drop d2" x1="33" y1="47" x2="31" y2="55"/>'
+    +'<line class="wx-drop d3" x1="42" y1="47" x2="40" y2="55"/></g>';
+  var inner={
+    "sun":sun,
+    "moon":moon,
+    "cloud-sun":sunSmall+cloudLow,
+    "cloud-moon":moonSmall+cloudLow,
+    "cloud":cloud,
+    "rain":cloudUp+drops,
+    "thunder":cloudUp+'<path d="M35 39 L26 54 h6 L29 63 L43 48 h-7 L41 39 Z" fill="#f59e0b" '
+      +'stroke="#d97706" stroke-width="1.5" stroke-linejoin="round"/>',
+    "fog":cloudUp+'<g stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round">'
+      +'<line x1="18" y1="49" x2="46" y2="49"/><line x1="23" y1="56" x2="41" y2="56"/></g>',
+    "snow":cloudUp+'<g fill="#38bdf8"><circle cx="24" cy="50" r="2.6"/><circle cx="33" cy="56" r="2.6"/>'
+      +'<circle cx="42" cy="50" r="2.6"/></g>'
+  }[kind]||cloud;
+  return '<svg class="wx-svg" viewBox="0 0 64 64" aria-hidden="true">'+inner+"</svg>";
+}
+function weatherInfo(code,isDay){
+  code=Number(code);
+  if(code===0)return isDay
+    ?{label:"Cerah",icon:"sun",sky:"sunny",phrase:"cuaca cerah hari ini",speech:"Siap kerja!"}
+    :{label:"Cerah",icon:"moon",sky:"night",phrase:"malam ini langit cerah",speech:"Selamat malam!"};
+  if(code===1||code===2)return isDay
+    ?{label:"Cerah berawan",icon:"cloud-sun",sky:"sunny",phrase:"cuaca cerah berawan hari ini",speech:"Siap kerja!"}
+    :{label:"Berawan tipis",icon:"cloud-moon",sky:"night",phrase:"malam ini berawan tipis",speech:"Selamat malam!"};
+  if(code===3)return{label:"Berawan",icon:"cloud",sky:"cloudy",
+    phrase:isDay?"cuaca berawan hari ini":"malam ini berawan",
+    speech:isDay?"Siap kerja!":"Selamat malam!"};
+  if(code===45||code===48)return{label:"Berkabut",icon:"fog",sky:"cloudy",
+    phrase:"di luar berkabut, hati-hati di jalan",speech:"Hati-hati ya!"};
+  if([51,53,55,56,57].indexOf(code)>-1)return{label:"Gerimis",icon:"rain",sky:"rain",
+    phrase:"di luar gerimis, hati-hati di jalan",speech:"Hati-hati ya!"};
+  if([61,63,65,66,67,80,81,82].indexOf(code)>-1){
+    var deras=(code===65||code===82);
+    return{label:deras?"Hujan deras":(code===61||code===80?"Hujan ringan":"Hujan"),
+      icon:"rain",sky:"rain",
+      phrase:deras?"di luar hujan deras, hati-hati di jalan":"di luar sedang hujan, hati-hati di jalan",
+      speech:"Hati-hati ya!"};
+  }
+  if([71,73,75,77,85,86].indexOf(code)>-1)return{label:"Salju",icon:"snow",sky:"cloudy",
+    phrase:"di luar turun salju, hati-hati di jalan",speech:"Hati-hati ya!"};
+  if([95,96,99].indexOf(code)>-1)return{label:"Hujan petir",icon:"thunder",sky:"rain",
+    phrase:"di luar hujan disertai petir, hati-hati di jalan",speech:"Hati-hati ya!"};
+  return{label:"Berawan",icon:"cloud",sky:"cloudy",
+    phrase:isDay?"cuaca berawan hari ini":"malam ini berawan",speech:"Siap kerja!"};
+}
+function fetchJson(url,ms){
+  var ctrl=window.AbortController?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},ms):null;
+  return fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
+    if(timer)clearTimeout(timer);
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return r.json();
+  });
+}
+function showWeather(temp,humidity,wind,info,isDay,label){
+  wxPhrase=info.phrase;
+  $("weatherCard").classList.remove("hidden");
+  $("wxIcon").innerHTML=wxIconSvg(info.icon);
+  $("wxTemp").textContent=Math.round(temp)+"°C";
+  $("wxCond").textContent=info.label;
+  $("wxLoc").textContent=label;
+  var now=new Date();
+  var jam=String(now.getHours()).padStart(2,"0")+"."+String(now.getMinutes()).padStart(2,"0");
+  $("wxMeta").innerHTML="Kelembapan "+Math.round(humidity)+"%<br>"
+    +"Angin "+Math.round(wind)+" km/jam<br>Diperbarui "+jam;
+  $("loginView").dataset.sky=isDay?info.sky:"night";
+  setSpeech(info.speech);
+  applyGreeting();
+}
+function hideWeather(){
+  /* Cuaca gagal dimuat: kartu disembunyikan, ucapan cukup sesuai waktu. */
+  wxPhrase=null;
+  $("weatherCard").classList.add("hidden");
+  applyGreeting();
+}
+function fetchWeather(lat,lon,label){
+  wxLast={lat:lat,lon:lon,label:label};
+  var url="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon
+    +"&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&timezone=auto";
+  fetchJson(url,7000).then(function(data){
+    var cur=data&&data.current;
+    if(!cur)throw new Error("kosong");
+    var isDay=cur.is_day===1;
+    showWeather(cur.temperature_2m,cur.relative_humidity_2m,cur.wind_speed_10m,
+      weatherInfo(cur.weather_code,isDay),isDay,label);
+  }).catch(function(){
+    /* Cadangan: wttr.in bila Open-Meteo tidak bisa diakses. */
+    fetchJson("https://wttr.in/"+lat+","+lon+"?format=j1",9000).then(function(data){
+      var cur=data&&data.current_condition&&data.current_condition[0];
+      if(!cur)throw new Error("kosong");
+      var wwo=Number(cur.weatherCode),wmo=3;
+      if(wwo===113)wmo=0;
+      else if(wwo===116)wmo=2;
+      else if([143,248,260].indexOf(wwo)>-1)wmo=45;
+      else if([176,263,266,281,284].indexOf(wwo)>-1)wmo=53;
+      else if([293,296,353].indexOf(wwo)>-1)wmo=61;
+      else if([299,302,356].indexOf(wwo)>-1)wmo=63;
+      else if([305,308,359].indexOf(wwo)>-1)wmo=65;
+      else if([200,386,389,392,395].indexOf(wwo)>-1)wmo=95;
+      else if([119,122].indexOf(wwo)===-1)wmo=73;
+      var iconUrl=cur.weatherIconUrl&&cur.weatherIconUrl[0]&&cur.weatherIconUrl[0].value||"";
+      var h=new Date().getHours();
+      var isDay=iconUrl?iconUrl.indexOf("night")===-1:(h>=6&&h<18);
+      var area=data.nearest_area&&data.nearest_area[0]
+        &&data.nearest_area[0].areaName&&data.nearest_area[0].areaName[0]
+        &&data.nearest_area[0].areaName[0].value;
+      showWeather(Number(cur.temp_C),Number(cur.humidity),Number(cur.windspeedKmph),
+        weatherInfo(wmo,isDay),isDay,(label==="Lokasi Anda"&&area)?area:label);
+    }).catch(hideWeather);
+  });
+}
+function initWeather(){
+  var h=new Date().getHours();
+  if(h>=19||h<4){$("loginView").dataset.sky="night";setSpeech("Selamat malam!");}
+  applyGreeting();
+  function fallback(){fetchWeather(-6.225,106.9004,"Jakarta Timur");}
+  if(!navigator.geolocation){fallback();return;}
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude,lon=pos.coords.longitude;
+    fetchWeather(lat,lon,"Lokasi Anda");
+    fetchJson("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude="+lat
+      +"&longitude="+lon+"&localityLanguage=id",4000).then(function(d){
+      var name=d&&(d.city||d.locality||d.principalSubdivision);
+      if(name&&wxLast&&wxLast.label==="Lokasi Anda"){
+        wxLast.label=name;
+        $("wxLoc").textContent=name;
+      }
+    }).catch(function(){});
+  },fallback,{timeout:4000,maximumAge:600000});
+}
+initWeather();
+setInterval(applyGreeting,60000);
+setInterval(function(){
+  if(wxLast&&!$("loginView").classList.contains("hidden"))
+    fetchWeather(wxLast.lat,wxLast.lon,wxLast.label);
+},15*60*1000);
+
 /* ================= LOGIN ================= */
 function doLogin(a){
   me=a;
@@ -440,7 +682,7 @@ function doLogin(a){
   $("loginView").classList.add("hidden");
   $("appView").classList.remove("hidden");
   render();
-  toast("Selamat datang di SIMAJM — masuk sebagai "+me.label);
+  toast(timeGreeting(new Date())+", selamat datang di SIMAJM — masuk sebagai "+me.label);
 }
 $("loginForm").addEventListener("submit",function(e){
   e.preventDefault();
